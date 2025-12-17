@@ -3,13 +3,14 @@ import binascii
 import re
 from pathlib import Path
 
-dir = Path("applocker")
-dir.mkdir(exist_ok=True)
-
 import argparse
 parser = argparse.ArgumentParser()
 parser.add_argument("dump", help="GPOHound JSON dump")
+parser.add_argument("-o", "--output", help="Output directory", default="applocker")
 args = parser.parse_args()
+
+dir = Path(args.output)
+dir.mkdir(exist_ok=True)
 
 with open(args.dump, "r") as f:
     gpohound = json.load(f)
